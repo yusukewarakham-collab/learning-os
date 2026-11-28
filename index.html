@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Learning OS — AI & Automation Career Pathway</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364c;--text:#edf3fb;--muted:#9aabc0;--accent:#78a9ff;--green:#56d6a0;--amber:#f2c46d;--red:#ff8585;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#1b3150 0,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1200px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#79aaff,#66d6b0);display:grid;place-items:center;color:#071323;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:11px}.btn.primary{background:var(--accent);color:#071323;border-color:transparent;font-weight:700}.btn:hover{filter:brightness(1.1)}.nav{display:flex;gap:7px;overflow:auto;padding:5px;background:#0e1929;border:1px solid var(--line);border-radius:14px;margin-bottom:20px}.nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px}.nav button.active{background:var(--panel2);color:var(--text)}.page{display:none}.page.active{display:block}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,1fr)}.card{background:linear-gradient(180deg,#142136,#111c2d);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.eyebrow{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.09em}.stat{font-size:29px;font-weight:750;margin-top:5px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:12px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}.section-title h2{font-size:17px;margin:0}.card h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.progress{height:8px;background:#26364c;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#78a9ff,#56d6a0);border-radius:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:grid;gap:10px}.pill{display:inline-flex;padding:3px 8px;border-radius:99px;background:#20344e;color:#bcd4f5;font-size:11px}.pill.green{background:#153d35;color:#8be4c2}.pill.amber{background:#47371c;color:#f4d18d}.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #26364c}.task:last-child{border:0}.task input{margin-top:5px;accent-color:#78a9ff}.task.done .tasktext{text-decoration:line-through;color:var(--muted)}.tasktext{flex:1}.smallbtn{background:transparent;border:0;color:var(--muted);padding:2px 6px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0c1727;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:80px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.timer{font-size:56px;font-weight:800;letter-spacing:-.06em;text-align:center;margin:14px 0}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;justify-content:center}.tabs button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 10px;border-radius:9px}.tabs button.active{background:#20344e;color:var(--text)}.skill{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.skill:last-child{border:0}.skill select{width:auto;min-width:145px}.review-card{background:#0c1727;border:1px solid var(--line);border-radius:12px;padding:14px}.review-card .answer{display:none;margin-top:10px;color:#bcd4f5}.review-card.show .answer{display:block}.appcheck{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.appcheck input{width:auto;margin-top:4px;accent-color:#78a9ff}.appcheck b{display:block}.appcheck small{display:block;color:var(--muted);font-size:12px}.footer{color:var(--muted);font-size:11px;text-align:center;margin:28px 0 10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaf2ff;color:#101827;padding:10px 15px;border-radius:10px;display:none;box-shadow:0 10px 35px #0008}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}}@media(max-width:520px){.shell{padding:14px}.top{align-items:flex-start;flex-direction:column}.formrow{grid-template-columns:1fr}.stat{font-size:25px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">L</div><div><h1>Learning OS</h1><p>AI & Automation · Python · Statistics · Machine Learning</p></div></div>
+ <div class="actions"><button class="btn" id="exportBtn">Export data</button><button class="btn" id="importBtn">Import data</button><input type="file" id="importFile" accept="application/json" hidden></div>
+</header>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-page="dashboard">Overview</button><button data-page="roadmap">12-week roadmap</button><button data-page="planner">Study planner</button><button data-page="timer">Focus timer</button><button data-page="reviews">Spaced review</button><button data-page="skills">Skill tracker</button><button data-page="projects">Projects</button><button data-page="reflection">Weekly review</button>
+</nav>
+
+<section class="page active" id="dashboard">
+ <div class="grid stats">
+  <div class="card"><div class="eyebrow">Study time this week</div><div class="stat" id="weekHours">0.0h</div><div class="sub">Target: 6 hours · flexible schedule</div></div>
+  <div class="card"><div class="eyebrow">Sessions completed</div><div class="stat" id="sessionCount">0</div><div class="sub">Keep showing up</div></div>
+  <div class="card"><div class="eyebrow">Active skills</div><div class="stat" id="skillCount">0</div><div class="sub">Tracked competencies</div></div>
+  <div class="card"><div class="eyebrow">Project milestones</div><div class="stat" id="milestoneCount">0</div><div class="sub">Completed milestones</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card">
+   <div class="row"><h3>This week's learning rhythm</h3><span class="pill" id="weekLabel"></span></div>
+   <div id="weeklyBars" class="stack" style="margin-top:14px"></div>
+   <div class="sub" style="margin-top:12px">Aim for consistency, not perfect streaks. Your target is a starting point, not a rule.</div>
+  </div>
+  <div class="card">
+   <h3>Today's focus</h3>
+   <div class="field"><label>One outcome to achieve today</label><input id="todayGoal" placeholder="e.g. Solve 5 SQL JOIN problems"></div>
+   <div class="field"><label>Next action (make it small)</label><input id="todayAction" placeholder="e.g. Open practice database and attempt question 1"></div>
+   <button class="btn primary" id="saveGoal">Save today's focus</button>
+   <p class="sub" id="goalSaved"></p>
+  </div>
+ </div>
+ <div class="section-title"><h2>Today's plan</h2><button class="btn" onclick="go('planner')">Manage plan →</button></div>
+ <div class="card" id="todayTasks"></div>
+ <div class="section-title"><h2>Your career direction</h2></div>
+ <div class="card">
+  <div class="row"><h3>AI & Automation Specialist</h3><span class="pill green">12-week foundation cycle</span></div>
+  <p class="sub">Primary technical focus: Python, Statistics and Machine Learning. Supporting capabilities: advanced SQL, Excel / Power Query and Power BI. Aim for analytical and technical roles rather than customer-facing work.</p>
+  <div class="grid three" style="margin-top:12px">
+   <div><div class="eyebrow">Weekly commitment</div><b>6 hours</b></div>
+   <div><div class="eyebrow">Learning style</div><b>Flexible</b></div>
+   <div><div class="eyebrow">Outcome</div><b>Portfolio evidence</b></div>
+  </div>
+ </div>
+ <div class="section-title"><h2>Learning operating principles</h2></div>
+ <div class="grid three">
+  <div class="card"><span class="pill green">RECALL</span><h3 style="margin-top:10px">Retrieve, don't reread</h3><p class="sub">Close your notes and explain or solve from memory.</p></div>
+  <div class="card"><span class="pill green">PRACTICE</span><h3 style="margin-top:10px">Build, don't just watch</h3><p class="sub">Apply each concept to exercises and realistic projects.</p></div>
+  <div class="card"><span class="pill green">REVIEW</span><h3 style="margin-top:10px">Improve deliberately</h3><p class="sub">Track errors, revisit weak areas, and increase difficulty.</p></div>
+ </div>
+</section>
+
+
+<section class="page" id="roadmap">
+ <div class="section-title"><h2>Your 12-week career roadmap</h2><span class="pill green">6 hours / week</span></div>
+ <div class="grid two">
+  <div class="card">
+   <h3>Flexible weekly allocation</h3>
+   <p class="sub">Use this as a budget, not a fixed timetable. Move sessions around your work and energy levels while keeping the weekly totals.</p>
+   <div class="stack" style="margin-top:12px">
+    <div class="row"><span>Python and data handling</span><b>2 hours</b></div><div class="progress"><span style="width:33.33%"></span></div>
+    <div class="row"><span>Statistics and Machine Learning</span><b>1.5 hours</b></div><div class="progress"><span style="width:25%"></span></div>
+    <div class="row"><span>SQL / Excel / Power BI foundations</span><b>1 hour</b></div><div class="progress"><span style="width:16.67%"></span></div>
+    <div class="row"><span>Applied project work</span><b>1 hour</b></div><div class="progress"><span style="width:16.67%"></span></div>
+    <div class="row"><span>Recall and weekly review</span><b>30 min</b></div><div class="progress"><span style="width:8.33%"></span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Flexible session pattern</h3>
+   <p class="sub">A suggested pattern you can rearrange. Avoid forcing a 25-minute timer when you're solving a complex problem.</p>
+   <div class="stack">
+    <div class="row"><span>Session A · Learn + recall</span><b>60 min</b></div>
+    <div class="row"><span>Session B · Technical practice</span><b>90 min</b></div>
+    <div class="row"><span>Session C · Technical practice</span><b>90 min</b></div>
+    <div class="row"><span>Session D · Project / build</span><b>90 min</b></div>
+    <div class="row"><span>Session E · Project + review</span><b>30 min</b></div>
+   </div>
+   <p class="sub" style="margin-top:12px">Total: 6 hours. Combine or split sessions as needed; protect one longer block for project work.</p>
+  </div>
+ </div>
+ <div class="section-title"><h2>12-week milestones</h2><span class="pill">Check off evidence, not attendance</span></div>
+ <div class="card" id="roadmapWeeks">
+  <div class="stack">
+   <div class="task"><div class="tasktext"><b>Weeks 1–3 · Python foundations and data preparation</b><div class="sub">Python syntax, functions, data structures, files, Pandas, missing values and data cleaning.</div><div class="sub"><b>Evidence:</b> independently clean a CSV and produce a reproducible summary.</div></div></div>
+   <div class="task"><div class="tasktext"><b>Weeks 4–5 · Statistics for data work</b><div class="sub">Descriptive statistics, distributions, sampling, confidence intervals, hypothesis testing and correlation.</div><div class="sub"><b>Evidence:</b> explain a statistical result, assumptions and limitations in plain language.</div></div></div>
+   <div class="task"><div class="tasktext"><b>Week 6 · Regression and analytical reasoning</b><div class="sub">Linear regression, feature relationships, residuals, baseline models and interpretation.</div><div class="sub"><b>Evidence:</b> build and interpret a baseline regression model.</div></div></div>
+   <div class="task"><div class="tasktext"><b>Weeks 7–9 · Machine Learning fundamentals</b><div class="sub">Train/test split, leakage, classification, regression, cross-validation, metrics, overfitting and feature engineering.</div><div class="sub"><b>Evidence:</b> compare a baseline with a trained model and justify the evaluation metric.</div></div></div>
+   <div class="task"><div class="tasktext"><b>Weeks 10–11 · AI automation and integrated project</b><div class="sub">Reusable Python scripts, APIs / JSON concepts, validation, error handling and an automated analysis workflow.</div><div class="sub"><b>Evidence:</b> run a repeatable workflow from raw input to validated output.</div></div></div>
+   <div class="task"><div class="tasktext"><b>Week 12 · Portfolio and career readiness</b><div class="sub">Document the problem, data, methods, results, limitations and business implications; prepare a technical walkthrough.</div><div class="sub"><b>Evidence:</b> one polished end-to-end project and an honest skills-gap assessment.</div></div></div>
+  </div>
+ </div>
+ <div class="section-title"><h2>Application readiness requirements</h2><span class="pill">Track your evidence</span></div>
+ <div class="card">
+  <p class="sub">Use this checklist to decide whether you can credibly apply for analytical / automation roles. A checked item should have evidence you can show or explain.</p>
+  <div id="applicationChecklist" class="stack"></div>
+  <div class="row" style="margin-top:14px"><span class="sub" id="applicationProgress">0 / 8 completed</span><span class="pill" id="applicationStatus">In progress</span></div>
+  <div class="progress" style="margin-top:8px"><span id="applicationBar" style="width:0%"></span></div>
+ </div>
+ <div class="section-title"><h2>Target role filters</h2></div>
+ <div class="grid three">
+  <div class="card"><h3>Near-term targets</h3><p class="sub">BI Analyst · Data Analyst · Data Automation Analyst · Junior AI Automation Specialist.</p></div>
+  <div class="card"><h3>Longer-term targets</h3><p class="sub">Applied AI Specialist · Junior ML Engineer · Machine Learning Engineer (after deeper engineering practice).</p></div>
+  <div class="card"><h3>Role requirements</h3><p class="sub">Prioritise hybrid / remote, technical and analytical work. Screen out roles dominated by account management, complaint handling or continuous customer escalation.</p></div>
+ </div>
+</section>
+
+<section class="page" id="planner">
+ <div class="section-title"><h2>Study planner</h2><span class="pill">Plan → Do → Reflect</span></div>
+ <div class="grid two">
+  <div class="card">
+   <h3>Add a learning task</h3>
+   <form id="taskForm">
+    <div class="field"><label>Task / learning outcome</label><input name="title" required placeholder="e.g. Practise GROUP BY and HAVING"></div>
+    <div class="formrow"><div class="field"><label>Date</label><input name="date" type="date" required></div><div class="field"><label>Duration (minutes)</label><input name="minutes" type="number" min="5" max="480" value="45" required></div></div>
+    <div class="formrow"><div class="field"><label>Skill area</label><select name="category"><option>Python</option><option>Statistics</option><option>Machine Learning</option><option>AI Automation</option><option>SQL</option><option>Excel / Power Query</option><option>Power BI / DAX</option><option>Career</option><option>Other</option></select></div><div class="field"><label>Learning mode</label><select name="mode"><option>Learn</option><option>Recall</option><option>Practice</option><option>Project</option><option>Review</option></select></div></div>
+    <button class="btn primary" type="submit">Add to plan</button>
+   </form>
+  </div>
+  <div class="card"><h3>Suggested 90-minute session</h3><div class="stack">
+   <div class="row"><span>Recall yesterday's learning</span><b>10 min</b></div><div class="progress"><span style="width:11%"></span></div>
+   <div class="row"><span>Learn one new concept</span><b>25 min</b></div><div class="progress"><span style="width:28%"></span></div>
+   <div class="row"><span>Break / move</span><b>5 min</b></div><div class="progress"><span style="width:6%;background:#8795a8"></span></div>
+   <div class="row"><span>Independent practice</span><b>35 min</b></div><div class="progress"><span style="width:39%;background:#a78bfa"></span></div>
+   <div class="row"><span>Consolidate + plan</span><b>15 min</b></div><div class="progress"><span style="width:17%;background:#e6b85c"></span></div>
+  </div></div>
+ </div>
+ <div class="section-title"><h2>Upcoming & planned tasks</h2><select id="taskFilter" style="width:auto"><option value="all">All tasks</option><option value="open">Incomplete</option><option value="done">Completed</option></select></div>
+ <div class="card" id="taskList"></div>
+</section>
+
+<section class="page" id="timer">
+ <div class="grid two">
+  <div class="card">
+   <div class="eyebrow" style="text-align:center">Focus timer</div>
+   <div class="tabs" style="margin-top:12px"><button class="active" data-min="25" data-label="Focus">25 / 5</button><button data-min="50" data-label="Deep focus">50 / 10</button><button data-min="90" data-label="Deep work">90 / 15</button></div>
+   <div class="timer" id="clock">25:00</div><div class="sub" style="text-align:center" id="timerLabel">Focus session · Take a 5-minute break afterwards</div>
+   <div class="timer-controls" style="margin-top:18px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div>
+   <div class="field" style="margin-top:22px"><label>What are you focusing on?</label><input id="focusTask" placeholder="e.g. Solve SQL window-function exercises"></div>
+   <div class="sub">Tip: put your phone away and define one observable outcome before starting. The timer is a focus aid, not a measure of learning quality.</div>
+  </div>
+  <div class="card">
+   <h3>After the session</h3>
+   <p class="sub">Log a completed focus session to update your weekly study time.</p>
+   <div class="field"><label>Minutes completed</label><input type="number" id="logMinutes" min="1" max="240" value="25"></div>
+   <div class="field"><label>What did you accomplish?</label><textarea id="logNote" placeholder="e.g. Wrote 4 JOIN queries without looking at examples."></textarea></div>
+   <button class="btn primary" id="logSession">Log completed session</button>
+   <div class="section-title"><h2>Recent sessions</h2></div><div id="recentSessions" class="stack"></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="reviews">
+ <div class="section-title"><h2>Spaced repetition queue</h2><span class="pill">Active recall first</span></div>
+ <div class="grid two">
+  <div class="card">
+   <h3>Add a concept to review</h3>
+   <form id="reviewForm">
+    <div class="field"><label>Question / prompt</label><textarea name="question" required placeholder="What is the difference between WHERE and HAVING?"></textarea></div>
+    <div class="field"><label>Answer / key points</label><textarea name="answer" required placeholder="WHERE filters rows before grouping; HAVING filters groups after aggregation."></textarea></div>
+    <div class="formrow"><div class="field"><label>Topic</label><input name="topic" placeholder="SQL"></div><div class="field"><label>First review date</label><input name="due" type="date" required></div></div>
+    <button class="btn primary">Add review card</button>
+   </form>
+  </div>
+  <div class="card"><h3>Suggested review intervals</h3><div class="stack">
+   <div class="row"><span>First retrieval</span><b>Day 1</b></div><div class="row"><span>Second retrieval</span><b>Day 3</b></div><div class="row"><span>Third retrieval</span><b>Day 7</b></div><div class="row"><span>Fourth retrieval</span><b>Day 14</b></div><div class="row"><span>Fifth retrieval</span><b>Day 30</b></div>
+  </div><p class="sub" style="margin-top:14px">These are practical defaults. Bring a card forward if recall is difficult; extend the interval when recall is easy.</p></div>
+ </div>
+ <div class="section-title"><h2>Due today / overdue</h2><span class="pill" id="dueCount">0 due</span></div><div id="reviewQueue" class="stack"></div>
+ <div class="section-title"><h2>All review cards</h2></div><div id="allReviews" class="stack"></div>
+</section>
+
+<section class="page" id="skills">
+ <div class="section-title"><h2>Skill mastery matrix</h2><span class="pill">0–5 mastery scale</span></div>
+ <div class="grid two">
+  <div class="card"><h3>Add a skill</h3><form id="skillForm"><div class="field"><label>Skill name</label><input name="name" required placeholder="e.g. SQL window functions"></div><div class="field"><label>Target level</label><select name="target"><option value="3">3 · Guided application</option><option value="4" selected>4 · Independent application</option><option value="5">5 · Transfer to new problems</option></select></div><button class="btn primary">Add skill</button></form></div>
+  <div class="card"><h3>Mastery scale</h3><div class="stack sub"><div>0 · Unfamiliar</div><div>1 · Recognition</div><div>2 · Can explain</div><div>3 · Guided application</div><div>4 · Independent application</div><div>5 · Transfer to unfamiliar problems</div></div></div>
+ </div>
+ <div class="card" style="margin-top:14px" id="skillList"></div>
+</section>
+
+<section class="page" id="projects">
+ <div class="section-title"><h2>Projects & portfolio</h2><span class="pill">Evidence of competence</span></div>
+ <div class="grid two">
+  <div class="card"><h3>Add a project</h3><form id="projectForm"><div class="field"><label>Project name</label><input name="name" required placeholder="e.g. Customer churn analysis"></div><div class="field"><label>Business problem / question</label><textarea name="problem" placeholder="What question will this project answer?"></textarea></div><div class="field"><label>Skills demonstrated</label><input name="skills" placeholder="SQL, Python, statistics"></div><button class="btn primary">Create project</button></form></div>
+  <div class="card"><h3>Suggested portfolio projects</h3><div class="stack sub"><div>• Customer churn and retention analysis</div><div>• Revenue performance dashboard</div><div>• Operational efficiency analysis</div><div>• Support-ticket text classification</div><div>• AI-assisted workflow automation</div></div></div>
+ </div>
+ <div class="section-title"><h2>Your projects</h2></div><div id="projectList" class="grid two"></div>
+</section>
+
+<section class="page" id="reflection">
+ <div class="section-title"><h2>Weekly review</h2><span class="pill">Reflect → Adjust → Commit</span></div>
+ <div class="grid two">
+  <div class="card"><h3>This week's metrics</h3><div id="reviewMetrics" class="stack"></div></div>
+  <div class="card"><h3>Reflection prompts</h3><form id="reflectionForm">
+   <div class="field"><label>What did I learn or build?</label><textarea name="learned" placeholder="Be specific."></textarea></div>
+   <div class="field"><label>What was difficult or confusing?</label><textarea name="difficult" placeholder="Name the skill gap or blocker."></textarea></div>
+   <div class="field"><label>What will I change next week?</label><textarea name="change" placeholder="One realistic adjustment."></textarea></div>
+   <div class="field"><label>Next week's main outcome</label><input name="next" placeholder="e.g. Build a SQL analysis using 3 related tables"></div>
+   <button class="btn primary">Save weekly reflection</button>
+  </form></div>
+ </div>
+ <div class="section-title"><h2>Past reflections</h2></div><div id="pastReflections" class="stack"></div>
+</section>
+<div class="footer">Learning OS · AI & Automation career pathway · Your data stays in this browser unless you export it. Export a backup regularly.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='learning-os-ai-automation-v2';
+const today=()=>new Date().toISOString().slice(0,10);
+const datePlus=(d,n)=>{let x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const applicationItems=[
+ {id:'portfolio',title:'One end-to-end portfolio project',detail:'A reproducible Python analysis or ML project with a clear problem, methodology, results and limitations.'},
+ {id:'python',title:'Independent Python and Pandas work',detail:'Read, clean, transform and analyse a new CSV without following a step-by-step tutorial.'},
+ {id:'stats',title:'Statistics reasoning',detail:'Explain distributions, sampling, confidence intervals, hypothesis tests and correlation without overstating conclusions.'},
+ {id:'ml',title:'Machine Learning evaluation',detail:'Build a baseline, split data correctly, avoid leakage and justify model metrics.'},
+ {id:'automation',title:'Working automation workflow',detail:'Demonstrate repeatable input-to-output processing, validation and error handling.'},
+ {id:'sqlbi',title:'Data and BI foundations',detail:'Use SQL to query related tables and Excel / Power Query or Power BI to prepare or communicate results.'},
+ {id:'case',title:'Project case study and walkthrough',detail:'Explain the business problem, decisions, trade-offs, limitations and next steps in 5–10 minutes.'},
+ {id:'cv',title:'Role-aligned application materials',detail:'CV and portfolio tailored to technical BI / data / automation roles; verify each claim with evidence.'}
+];
+const seed={tasks:[],sessions:[],reviews:[],skills:[
+{name:'Python fundamentals',level:0,target:4},{name:'Python / Pandas data analysis',level:0,target:4},{name:'Statistics',level:1,target:4},{name:'Machine Learning fundamentals',level:0,target:3},{name:'Model evaluation & validation',level:0,target:3},{name:'AI / data automation',level:1,target:4},{name:'Advanced SQL',level:1,target:3},{name:'Excel / Power Query',level:2,target:3},{name:'Power BI / DAX',level:0,target:3}
+],projects:[{id:'starter-churn-ml',name:'Predictive analytics: customer churn',problem:'Use a structured dataset to identify patterns associated with churn, build a baseline predictive model, evaluate it correctly and translate findings into practical recommendations. Use synthetic or appropriately licensed data.',skills:'Python, Pandas, Statistics, Machine Learning, SQL, data storytelling',created:today(),milestones:[
+{text:'Define the business question, target variable and success criteria',done:false},
+{text:'Inspect the dataset; document data types, missingness and potential leakage',done:false},
+{text:'Clean and prepare data with a reproducible Python workflow',done:false},
+{text:'Perform exploratory analysis and explain key statistical findings',done:false},
+{text:'Create a baseline model and a valid train/test split',done:false},
+{text:'Train and compare at least one suitable model; select relevant metrics',done:false},
+{text:'Explain errors, limitations, fairness considerations and business implications',done:false},
+{text:'Write a README / case study and prepare a short project walkthrough',done:false}
+]}],reflections:[],applicationChecks:{},goal:{date:today(),goal:'Complete one independent Python data task',action:'Open a CSV and inspect its columns, types and missing values'}};
+let data=load();
+function load(){try{return {...seed,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(seed)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.getElementById('taskForm').date.value=today();
+document.getElementById('reviewForm').due.value=today();
+document.getElementById('saveGoal').onclick=()=>{data.goal={date:today(),goal:document.getElementById('todayGoal').value,action:document.getElementById('todayAction').value};save();toast("Today's focus saved")};
+document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.tasks.push({id:uid(),title:f.get('title'),date:f.get('date'),minutes:+f.get('minutes'),category:f.get('category'),mode:f.get('mode'),done:false});e.target.reset();e.target.date.value=today();e.target.minutes.value=45;save();toast('Task added')};
+document.getElementById('taskFilter').onchange=renderTasks;
+document.getElementById('reviewForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.reviews.push({id:uid(),question:f.get('question'),answer:f.get('answer'),topic:f.get('topic'),due:f.get('due'),interval:1,created:today(),streak:0});e.target.reset();e.target.due.value=today();save();toast('Review card added')};
+document.getElementById('skillForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.skills.push({name:f.get('name'),level:0,target:+f.get('target')});e.target.reset();save();toast('Skill added')};
+document.getElementById('projectForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.projects.push({id:uid(),name:f.get('name'),problem:f.get('problem'),skills:f.get('skills'),milestones:[],created:today()});e.target.reset();save();toast('Project created')};
+document.getElementById('reflectionForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.reflections.unshift({date:today(),learned:f.get('learned'),difficult:f.get('difficult'),change:f.get('change'),next:f.get('next')});e.target.reset();save();toast('Reflection saved')};
+function renderTasks(){let filter=document.getElementById('taskFilter').value;let list=data.tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('taskList').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="tasktext"><b>${esc(t.title)}</b><div class="sub">${esc(t.date)} · ${t.minutes} min · ${esc(t.category)} · ${esc(t.mode)}</div></div><button class="smallbtn" onclick="delTask('${t.id}')">✕</button></div>`).join(''):'<div class="empty">No tasks here yet. Add one small, specific learning outcome.</div>'}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function delTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+function renderSkills(){document.getElementById('skillList').innerHTML=data.skills.length?data.skills.map((s,i)=>`<div class="skill"><div><b>${esc(s.name)}</b><div class="progress" style="margin-top:8px;max-width:420px"><span style="width:${s.level/5*100}%"></span></div><div class="sub" style="margin-top:5px">Level ${s.level}/5 · Target ${s.target}/5</div></div><div style="display:flex;gap:6px;align-items:center"><select aria-label="Mastery level" onchange="setSkill(${i},this.value)">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${s.level===n?'selected':''}>Level ${n}</option>`).join('')}</select><button class="smallbtn" onclick="delSkill(${i})">✕</button></div></div>`).join(''):'<div class="empty">Add a skill to start tracking mastery.</div>'}
+function setSkill(i,v){data.skills[i].level=+v;save()}function delSkill(i){data.skills.splice(i,1);save()}
+function renderReviews(){let due=data.reviews.filter(r=>r.due<=today());document.getElementById('dueCount').textContent=due.length+' due';document.getElementById('reviewQueue').innerHTML=due.length?due.map(r=>reviewCard(r,true)).join(''):'<div class="empty">Nothing due today. Add a concept or enjoy the breathing room.</div>';document.getElementById('allReviews').innerHTML=data.reviews.length?data.reviews.map(r=>reviewCard(r,false)).join(''):'<div class="empty">Your review cards will appear here.</div>'}
+function reviewCard(r,isDue){return `<div class="review-card" id="rc-${r.id}"><div class="row"><span class="pill">${esc(r.topic||'General')}</span><span class="sub">Due ${r.due} · ${r.streak||0} successful reviews</span></div><b style="display:block;margin-top:9px">${esc(r.question)}</b><div class="answer">${esc(r.answer)}</div><div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="this.closest('.review-card').classList.toggle('show')">Reveal answer</button>${isDue?`<button class="btn primary" onclick="gradeReview('${r.id}',false)">Difficult</button><button class="btn" onclick="gradeReview('${r.id}',true)">Got it</button>`:''}<button class="smallbtn" onclick="delReview('${r.id}')">Delete</button></div></div>`}
+function gradeReview(id,easy){let r=data.reviews.find(x=>x.id===id);if(!r)return;let intervals=[1,3,7,14,30,60];if(easy){r.streak=(r.streak||0)+1;r.interval=intervals[Math.min(r.streak,intervals.length-1)];}else{r.streak=0;r.interval=1}r.due=datePlus(today(),r.interval);save();toast(easy?'Review scheduled':'Card reset for tomorrow')}
+function delReview(id){data.reviews=data.reviews.filter(x=>x.id!==id);save()}
+function renderProjects(){document.getElementById('projectList').innerHTML=data.projects.length?data.projects.map(p=>`<div class="card"><div class="row"><h3>${esc(p.name)}</h3><button class="smallbtn" onclick="delProject('${p.id}')">✕</button></div><p class="sub">${esc(p.problem||'No problem statement yet')}</p><div class="pill">${esc(p.skills||'Skills not specified')}</div><div class="section-title"><h2>Milestones (${p.milestones.length})</h2></div>${p.milestones.map((m,i)=>`<div class="task ${m.done?'done':''}"><input type="checkbox" ${m.done?'checked':''} onchange="toggleMilestone('${p.id}',${i})"><span class="tasktext">${esc(m.text)}</span><button class="smallbtn" onclick="delMilestone('${p.id}',${i})">✕</button></div>`).join('')}<form onsubmit="addMilestone(event,'${p.id}')"><div class="row" style="margin-top:10px"><input name="milestone" required placeholder="Add a milestone"><button class="btn">Add</button></div></form></div>`).join(''):'<div class="empty">No projects yet. Start with a small business question you want to answer.</div>'}
+function addMilestone(e,id){e.preventDefault();let p=data.projects.find(x=>x.id===id);p.milestones.push({text:new FormData(e.target).get('milestone'),done:false});save()}function toggleMilestone(id,i){let p=data.projects.find(x=>x.id===id);p.milestones[i].done=!p.milestones[i].done;save()}function delMilestone(id,i){let p=data.projects.find(x=>x.id===id);p.milestones.splice(i,1);save()}function delProject(id){data.projects=data.projects.filter(x=>x.id!==id);save()}
+function renderDashboard(){let start=new Date();start.setDate(start.getDate()-((start.getDay()+6)%7));start.setHours(0,0,0,0);let week=data.sessions.filter(s=>new Date(s.date+'T12:00:00')>=start);let mins=week.reduce((a,s)=>a+s.minutes,0);document.getElementById('weekHours').textContent=(mins/60).toFixed(1)+'h';document.getElementById('sessionCount').textContent=week.length;document.getElementById('skillCount').textContent=data.skills.length;document.getElementById('milestoneCount').textContent=data.projects.reduce((a,p)=>a+p.milestones.filter(m=>m.done).length,0);document.getElementById('weekLabel').textContent='Week of '+start.toLocaleDateString(undefined,{month:'short',day:'numeric'});let days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let sums=days.map((d,i)=>{let dt=new Date(start);dt.setDate(start.getDate()+i);let key=dt.toISOString().slice(0,10);return week.filter(s=>s.date===key).reduce((a,s)=>a+s.minutes,0)});document.getElementById('weeklyBars').innerHTML=days.map((d,i)=>`<div class="row"><span class="sub" style="width:34px">${d}</span><div class="progress" style="flex:1"><span style="width:${Math.min(100,sums[i]/90*100)}%"></span></div><span class="sub" style="width:45px;text-align:right">${sums[i]}m</span></div>`).join('');let goal=data.goal.date===today()?data.goal:{goal:'',action:''};document.getElementById('todayGoal').value=goal.goal;document.getElementById('todayAction').value=goal.action;document.getElementById('goalSaved').textContent=data.goal.date===today()?'Saved for today':'';let tasks=data.tasks.filter(t=>t.date===today());document.getElementById('todayTasks').innerHTML=tasks.length?tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="tasktext"><b>${esc(t.title)}</b><div class="sub">${t.minutes} min · ${esc(t.category)} · ${esc(t.mode)}</div></div></div>`).join(''):'<div class="empty">No tasks scheduled for today. Add one from Study planner.</div>'}
+function renderSessions(){document.getElementById('recentSessions').innerHTML=data.sessions.slice().reverse().slice(0,5).map(s=>`<div class="row"><div><b>${s.minutes} min</b><div class="sub">${esc(s.note||s.task||'Focus session')} · ${s.date}</div></div><span class="pill green">Logged</span></div>`).join('')||'<div class="empty">No sessions logged yet.</div>'}
+function renderReflection(){let start=new Date();start.setDate(start.getDate()-((start.getDay()+6)%7));start.setHours(0,0,0,0);let week=data.sessions.filter(s=>new Date(s.date+'T12:00:00')>=start);let mins=week.reduce((a,s)=>a+s.minutes,0);document.getElementById('reviewMetrics').innerHTML=`<div class="row"><span>Study time</span><b>${(mins/60).toFixed(1)} / 6 hours</b></div><div class="progress"><span style="width:${Math.min(100,mins/360*100)}%"></span></div><div class="row"><span>Sessions</span><b>${week.length}</b></div><div class="row"><span>Tasks completed this week</span><b>${data.tasks.filter(t=>t.done&&new Date(t.date+'T12:00:00')>=start).length}</b></div><div class="row"><span>Review cards due</span><b>${data.reviews.filter(r=>r.due<=today()).length}</b></div><div class="row"><span>Skills at target</span><b>${data.skills.filter(s=>s.level>=s.target).length} / ${data.skills.length}</b></div>`;document.getElementById('pastReflections').innerHTML=data.reflections.map(r=>`<div class="card"><div class="row"><b>${r.date}</b><span class="pill">Weekly reflection</span></div><p><b>Learned:</b> ${esc(r.learned)}</p><p><b>Difficult:</b> ${esc(r.difficult)}</p><p><b>Change:</b> ${esc(r.change)}</p><p><b>Next outcome:</b> ${esc(r.next)}</p></div>`).join('')||'<div class="empty">Your saved reflections will appear here.</div>'}
+function renderTasksSafe(){renderTasks()}
+function renderApplicationChecklist(){
+ let host=document.getElementById('applicationChecklist');if(!host)return;
+ host.innerHTML=applicationItems.map(item=>`<label class="appcheck"><input type="checkbox" ${data.applicationChecks&&data.applicationChecks[item.id]?'checked':''} onchange="setApplicationCheck('${item.id}',this.checked)"><span><b>${esc(item.title)}</b><small>${esc(item.detail)}</small></span></label>`).join('');
+ let count=applicationItems.filter(x=>data.applicationChecks&&data.applicationChecks[x.id]).length;
+ document.getElementById('applicationProgress').textContent=count+' / '+applicationItems.length+' completed';
+ document.getElementById('applicationBar').style.width=(count/applicationItems.length*100)+'%';
+ document.getElementById('applicationStatus').textContent=count===applicationItems.length?'Ready for review':count>=5?'Building evidence':'In progress';
+}
+function setApplicationCheck(id,checked){data.applicationChecks=data.applicationChecks||{};data.applicationChecks[id]=checked;save()}
+function render(){renderDashboard();renderTasks();renderSkills();renderReviews();renderProjects();renderSessions();renderReflection();renderApplicationChecklist()}
+let total=25,remaining=1500,tick=null;
+function showClock(){document.getElementById('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{clearInterval(tick);tick=null;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');total=+b.dataset.min;remaining=total*60;document.getElementById('timerLabel').textContent=b.dataset.label+' session';showClock()});
+document.getElementById('startTimer').onclick=()=>{if(tick)return;tick=setInterval(()=>{remaining--;showClock();if(remaining<=0){clearInterval(tick);tick=null;toast('Focus block complete. Take a break!')}},1000)};
+document.getElementById('pauseTimer').onclick=()=>{clearInterval(tick);tick=null};
+document.getElementById('resetTimer').onclick=()=>{clearInterval(tick);tick=null;remaining=total*60;showClock()};
+document.getElementById('logSession').onclick=()=>{let minutes=+document.getElementById('logMinutes').value;if(!minutes||minutes<1)return toast('Enter valid minutes');data.sessions.push({id:uid(),date:today(),minutes,task:document.getElementById('focusTask').value,note:document.getElementById('logNote').value});document.getElementById('logNote').value='';save();toast('Study session logged')};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='learning-os-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj.tasks||!obj.skills)throw Error();data={...seed,...obj};save();toast('Data imported')}catch(err){toast('Could not import this backup')}e.target.value=''};
+render();showClock();
+</script>
+</body></html>
